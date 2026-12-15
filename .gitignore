@@ -1,0 +1,6 @@
+server.log
+server-error.log
+__pycache__/
+*.bak
+*.bak-*
+static/local-config.js
