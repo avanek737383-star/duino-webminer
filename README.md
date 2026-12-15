@@ -23,3 +23,5 @@ window.DUCO_DEFAULT_KEY = "your-mining-key";
 
 Without that file the page still works; enter the key in the form and
 it is remembered in the browser's local storage.
+
+- v1.0.1 (Dec 15, 2026): viewport-fit=cover so the page bleeds under the home indicator (its safe-area padding now actually engages) instead of leaving a white band at the bottom.
