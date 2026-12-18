@@ -21,7 +21,8 @@ auto-start with a saved key, create `static/local-config.js` locally
 window.DUCO_DEFAULT_KEY = "your-mining-key";
 ```
 
-Without that file the page still works; enter the key in the form and
-it is remembered in the browser's local storage.
+The page has no settings fields: username, rig, threads, and key come from saved browser settings or `local-config.js` defaults.
 
 - v1.0.1 (Dec 15, 2026): viewport-fit=cover so the page bleeds under the home indicator (its safe-area padding now actually engages) instead of leaving a white band at the bottom.
+
+- v1.0.2 (Dec 18, 2026): removed the Username, Threads, Device, and Mining key fields; those never-changing defaults now stay hidden in saved/local config, leaving mining control and status.

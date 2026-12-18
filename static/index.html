@@ -132,47 +132,11 @@
                 <div class="miner-header">
                     <div id="svgContainer" class="miner-icon" aria-hidden="true"></div>
                     <p class="title is-size-2 has-text-weight-normal miner-title">&#9935;&#65038; <span class="has-text-weight-bold">Duino-Coin</span> <span>Web Miner</span> &#9935;&#65038;</p>
-                    <p class="miner-version">Version 1.0.1</p>
+                    <p class="miner-version">Version 1.0.2</p>
                 </div>
 
                 <form class="mb-3" id="miner-form">
                     <div class="columns">
-                        <div class="column">
-                            <div class="field-card">
-                                <label class="field-label" for="usernameinput">Username</label>
-                                <div class="control has-icons-left">
-                                    <input class="input is-fullwidth" type="text" id="usernameinput" placeholder="Duino-Coin Username" name="username" value="avanek2005" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" required>
-                                    <span class="icon is-left"><i class="fa fa-user"></i></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="column">
-                            <div class="field-card">
-                                <label class="field-label" for="threadsinput">Threads</label>
-                                <div class="control has-icons-left">
-                                    <input class="input is-fullwidth" type="text" id="threadsinput" placeholder="Mining threads" name="threads" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-                                    <span class="icon is-left"><i class="fa fa-hashtag"></i></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="column">
-                            <div class="field-card">
-                                <label class="field-label" for="riginput">Device</label>
-                                <div class="control has-icons-left">
-                                    <input class="input is-fullwidth" type="text" id="riginput" placeholder="Rig name" name="rigid" value="iPhone" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-                                    <span class="icon is-left"><i class="fa fa-mobile-alt"></i></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="column">
-                            <div class="field-card">
-                                <label class="field-label" for="keyinput">Mining key</label>
-                                <div class="control has-icons-left">
-                                    <input class="input is-fullwidth" type="password" id="keyinput" placeholder="Mining key" name="keyinput" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-                                    <span class="icon is-left"><i class="fa fa-key"></i></span>
-                                </div>
-                            </div>
-                        </div>
                         <div class="column">
                             <div class="field-card">
                                 <span class="field-label">Mining control</span>
@@ -312,19 +276,15 @@
             threads = Math.min(detected_threads, 4);
         }
 
-        document.getElementById("usernameinput").value = username;
-        document.getElementById("riginput").value = rigid;
-        document.getElementById("keyinput").value = miner_key;
-        document.getElementById("threadsinput").value = threads;
         document.getElementById("stats-rigid").textContent = rigid;
 
         function rememberSettings() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    username: document.getElementById("usernameinput").value,
-                    rigid: document.getElementById("riginput").value,
-                    keyinput: document.getElementById("keyinput").value,
-                    threads: document.getElementById("threadsinput").value
+                    username: username,
+                    rigid: rigid,
+                    keyinput: miner_key,
+                    threads: threads
                 }));
             } catch (e) {}
         }
@@ -389,7 +349,7 @@
         function startMining(user, rig, key, threadCount) {
             if (miningActive) return;
             if (!user) {
-                minerlog(`${getTime()} | Please enter a username first<br>`);
+                minerlog(`${getTime()} | Mining username is not configured<br>`);
                 return;
             }
 
@@ -403,10 +363,7 @@
             miningActive = true;
             document.getElementById("minebutton").innerHTML = "<i class='fa fa-stop fa-fw'></i>&nbsp;Stop mining";
             document.getElementById("minebuttonclass").className = "button is-fullwidth is-danger";
-            document.getElementById("usernameinput").value = user;
-            document.getElementById("riginput").value = rig;
-            document.getElementById("keyinput").value = key;
-            document.getElementById("threadsinput").value = threadCount;
+            username = user; rigid = rig; miner_key = key; threads = threadCount;
             document.getElementById("stats-rigid").textContent = rig;
             rememberSettings();
 
@@ -553,12 +510,7 @@
             if (miningActive) {
                 stopMining();
             } else {
-                startMining(
-                    document.getElementById("usernameinput").value.trim(),
-                    document.getElementById("riginput").value.trim() || "iPhone",
-                    document.getElementById("keyinput").value,
-                    parseInt(document.getElementById("threadsinput").value, 10)
-                );
+                startMining(username, rigid, miner_key, threads);
             }
         });
 
