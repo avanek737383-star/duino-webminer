@@ -5,7 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <!-- Favicons -->
-    <meta name="theme-color" content="#EE5A24">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2ece4">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090d14">
     <meta name="msapplication-TileColor" content="#da532c">
     <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
@@ -52,9 +53,6 @@
         :root { color-scheme: light dark; }
         body, .section, .container, .box, .panel, .panel-block,
         .panel-heading, .content, .title, .subtitle { text-align: center; }
-        .miner-header { text-align: center; margin-bottom: 1rem; }
-        .miner-icon { width: 64px; height: 64px; margin: 0 auto; }
-        .miner-title { text-align: center; margin-bottom: 0.25rem !important; }
         .miner-version { text-align: center; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; }
         .field-card { border: 1px solid; border-radius: 10px; padding: 0.75rem; height: 100%; box-sizing: border-box; }
         .field-label { display: block; font-weight: 700; text-align: center; margin-bottom: 0.45rem; }
@@ -118,6 +116,80 @@
             #pageloader { background: #090d14; }
             a { color: #93c5fd; }
         }
+
+        /* Dec 27, 2026 (Aero app-ification): no in-app name header (the
+           window title carries it); the card grid fills the full window
+           height at any size instead of ending partway down a maximized
+           window, and the page itself never scrolls -- only the miner log
+           and thread list scroll internally when they outgrow their card. */
+        html, body { height: 100%; }
+        body { overflow: hidden; }
+        .app-section { height: 100dvh; box-sizing: border-box;
+            padding: calc(clamp(10px, 2vh, 22px) + env(safe-area-inset-top)) clamp(10px, 2vw, 28px)
+                     calc(clamp(10px, 2vh, 22px) + env(safe-area-inset-bottom)); }
+        .app-container { height: 100%; width: 100%; max-width: none !important;
+            display: flex; flex-direction: column; gap: clamp(10px, 1.8vh, 20px); }
+        .mining-bar { margin: 0; flex: none; }
+        .mining-card { display: flex; align-items: center; gap: clamp(10px, 2vw, 22px);
+            padding: clamp(8px, 1.4vh, 16px) clamp(12px, 2vw, 22px); }
+        .mining-card .field-label { margin: 0; white-space: nowrap; flex: none;
+            font-size: clamp(0.95rem, 2.2vh, 1.2rem); }
+        .mining-card .button { flex: 1; height: clamp(46px, 7vh, 64px);
+            font-size: clamp(1rem, 2.4vh, 1.3rem); font-weight: 700; }
+        .miner-version { margin: 0; white-space: nowrap; }
+        .stats-grid { flex: 1; min-height: 0; display: grid;
+            grid-template-columns: minmax(300px, 1.15fr) minmax(280px, 0.95fr) minmax(280px, 1fr);
+            gap: clamp(10px, 1.8vh, 20px); }
+        .stats-grid .panel { height: 100%; min-height: 0; margin: 0 !important;
+            display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; }
+        .stats-grid .panel-heading { flex: none;
+            padding: clamp(0.65rem, 1.8vh, 1.15rem);
+            font-size: clamp(1rem, 2.5vh, 1.35rem); }
+        .stats-grid .panel-block { flex: 1; min-height: 0; display: flex;
+            flex-direction: column; justify-content: center;
+            padding: clamp(10px, 2vh, 22px); }
+        .hashrate-block { justify-content: space-evenly; align-items: center; }
+        #gauge { width: min(100%, 56vh, 560px); height: auto; max-height: 48vh; }
+        .hashrate-value { font-size: clamp(2.2rem, 7.5vh, 4.6rem); margin-top: 0; }
+        .hashrate-unit { font-size: clamp(0.72rem, 1.8vh, 0.95rem); }
+        .wallet-row { margin-top: 0; }
+        .wallet-row .button { height: clamp(38px, 5.5vh, 52px);
+            font-size: clamp(0.85rem, 2vh, 1.05rem); padding: 0 1.1em; }
+        .middle-stack { display: grid; grid-template-rows: auto minmax(0, 1fr);
+            gap: clamp(10px, 1.8vh, 20px); min-height: 0; }
+        .stats-content { font-size: clamp(1rem, 2.6vh, 1.3rem); line-height: 1.75; }
+        .log-block { justify-content: flex-start; }
+        .log-scroll { flex: 1; min-height: 0; width: 100%;
+            overflow-y: auto; word-wrap: break-word; }
+        .log-scroll .content { font-size: clamp(0.78rem, 1.9vh, 0.95rem); }
+        .threads-block { justify-content: flex-start; }
+        #stats-per-cpu { display: grid; width: 100%; min-height: 0; overflow-y: auto;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: clamp(8px, 1.4vh, 14px); align-content: start; }
+        .thread-card { padding: clamp(10px, 1.8vh, 18px) 12px; }
+        .thread-gauge-wrap { width: 52px; height: 52px; }
+        .thread-gauge-wrap canvas { width: 52px; height: 52px; }
+        .thread-hashrate { font-size: clamp(0.95rem, 2.2vh, 1.2rem); }
+        .thread-placeholder { padding: clamp(1rem, 4vh, 3rem) 0;
+            font-size: clamp(0.85rem, 2vh, 1.05rem); }
+        @media (max-width: 700px) {
+            .stats-grid { grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: minmax(0, 1.45fr) auto minmax(0, 0.7fr) minmax(0, 0.9fr);
+                gap: 10px; }
+            .middle-stack { display: contents; }
+            .mining-card .field-label { display: none; }
+            #gauge { width: min(50vw, 23vh); }
+            .hashrate-value { font-size: clamp(1.5rem, 4.2vh, 2.1rem); }
+            .hashrate-unit { font-size: 0.66rem; }
+            .stats-grid .panel-heading { padding: 0.5rem; font-size: 0.98rem; }
+            .stats-grid .panel-block { padding: 8px 10px; }
+            .stats-content { font-size: 0.92rem; line-height: 1.55; }
+            #stats-per-cpu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .thread-card { padding: 8px; gap: 6px; }
+            .thread-gauge-wrap, .thread-gauge-wrap canvas { width: 36px; height: 36px; }
+            .thread-hashrate { font-size: 0.85rem; }
+            .wallet-row .button { height: 32px; font-size: 0.78rem; padding: 0 0.7em; }
+        }
     </style>
 </head>
 
@@ -126,114 +198,83 @@
         <div id="loader"></div>
     </div>
 
-    <section class="section">
-        <div class="container">
-                <!-- Centered header -->
-                <div class="miner-header">
-                    <div id="svgContainer" class="miner-icon" aria-hidden="true"></div>
-                    <p class="title is-size-2 has-text-weight-normal miner-title">&#9935;&#65038; <span class="has-text-weight-bold">Duino-Coin</span> <span>Web Miner</span> &#9935;&#65038;</p>
-                    <p class="miner-version">Version 1.0.2</p>
+    <section class="section app-section">
+        <div class="container app-container">
+            <form class="mining-bar" id="miner-form">
+                <div class="field-card mining-card">
+                    <span class="field-label">Mining control</span>
+                    <button type="submit" class="button is-primary" id="minebuttonclass">
+                        <span id="minebutton">Start mining</span>
+                    </button>
+                    <span class="miner-version">v1.0.3</span>
                 </div>
+            </form>
 
-                <form class="mb-3" id="miner-form">
-                    <div class="columns">
-                        <div class="column">
-                            <div class="field-card">
-                                <span class="field-label">Mining control</span>
-                                <button type="submit" class="button is-fullwidth is-primary" id="minebuttonclass">
-                                    <span id="minebutton">Start mining</span>
-                                </button>
-                            </div>
+            <!-- Stats & Gauges Grid: fills the remaining window height -->
+            <div class="stats-grid">
+                <div class="panel">
+                    <p class="panel-heading">
+                        <i class="fa fa-fw has-text-danger fa-bolt"></i>
+                        Total hashrate
+                    </p>
+                    <div class="panel-block hashrate-block">
+                        <canvas id="gauge" width="520" height="260"></canvas>
+                        <div>
+                            <div id="hashrate" class="hashrate-value">0</div>
+                            <div class="hashrate-unit">Calculations per second</div>
+                        </div>
+                        <div class="buttons wallet-row">
+                            <a href="https://wallet.duinocoin.com" target="_blank" rel="noopener" class="button">
+                                <img class="icon is-small" src="favicons/favicon-16x16.png">
+                                <span>DUCO Web Wallet</span>
+                            </a>
+                            <p class="button">
+                                <span>
+                                    <strong data-chronometer>00:00:00</strong>
+                                    elapsed
+                                </span>
+                            </p>
                         </div>
                     </div>
-                </form>
-            </div>
+                </div>
 
-            <!-- Stats & Gauges Grid -->
-            <div class="columns is-multiline">
-                <div class="column">
+                <div class="middle-stack">
                     <div class="panel">
                         <p class="panel-heading">
-                            <i class="fa fa-fw has-text-danger fa-bolt"></i>
-                            Total hashrate
+                            <i class="fa fa-fw has-text-success fa-check"></i>
+                            Statistics
                         </p>
                         <div class="panel-block">
-                            <div class="m-3" style="width:100%;">
-                                <div class="columns is-mobile is-centered">
-                                    <div class="column is-narrow has-text-centered">
-                                        <canvas id="gauge"></canvas>
-                                        <div id="hashrate" class="hashrate-value">0</div>
-                                        <div class="hashrate-unit">Calculations per second</div>
-                                    </div>
-                                </div>
+                            <div class="content stats-content">
+                                Accepted shares: <strong id="shares">0/0</strong> (<span class="has-text-success-dark" id="sharesperc">100%</span>)<br>
+                                Node: <strong class="has-text-danger-dark" id="node">not connected</strong><br>
+                                Latency: <strong class="has-text-success-dark" id="ping">0ms</strong><br>
+                                Rig ID: <strong id="stats-rigid">iPhone</strong>
                             </div>
                         </div>
                     </div>
-                    <div class="buttons wallet-row">
-                        <a href="https://wallet.duinocoin.com" target="_blank" rel="noopener" class="button is-small">
-                            <img class="icon is-small" src="favicons/favicon-16x16.png">
-                            <span>DUCO Web Wallet</span>
-                        </a>
-                        <p class="button is-small">
-                            <span>
-                                <strong data-chronometer>00:00:00</strong>
-                                elapsed
-                            </span>
-                        </p>
-                    </div>
-                </div>
 
-                <div class="column is-one-third">
-                    <div class="columns is-multiline">
-                        <div class="column is-full">
-                            <div class="panel" style="height:100%">
-                                <p class="panel-heading">
-                                    <i class="fa fa-fw has-text-success fa-check"></i>
-                                    Statistics
-                                </p>
-                                <div class="panel-block">
-                                    <div class="m-3">
-                                        <div class="content">
-                                            Accepted shares: <strong id="shares">0/0</strong> (<span class="has-text-success-dark" id="sharesperc">100%</span>)<br>
-                                            Node: <strong class="has-text-danger-dark" id="node">not connected</strong><br>
-                                            Latency: <strong class="has-text-success-dark" id="ping">0ms</strong><br>
-                                            Rig ID: <strong id="stats-rigid">iPhone</strong>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="column is-full">
-                            <div class="panel" style="height:100%">
-                                <p class="panel-heading">
-                                    <i class="fa has-text-primary fa-list"></i>
-                                    Miner log
-                                </p>
-                                <div class="panel-block">
-                                    <div id="minerlog-scroll-down" style="overflow-y: scroll; word-wrap: break-word; resize: vertical; height: 10rem; width:100%;">
-                                        <div class="m-3">
-                                            <span class="content is-size-7" id="minerlog">Initializing Web Miner…<br></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="column">
-                    <div class="panel" style="height:100%">
+                    <div class="panel">
                         <p class="panel-heading">
-                            <i class="fa has-text-info fa-chart-bar"></i>
-                            Thread performance
+                            <i class="fa has-text-primary fa-list"></i>
+                            Miner log
                         </p>
-                        <div class="panel-block">
-                            <div class="m-3" style="width:100%;">
-                                <div id="stats-per-cpu" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; width: 100%;">
-                                    <div class="thread-placeholder">Starting mining threads...</div>
-                                </div>
+                        <div class="panel-block log-block">
+                            <div id="minerlog-scroll-down" class="log-scroll">
+                                <span class="content" id="minerlog">Initializing Web Miner…<br></span>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <p class="panel-heading">
+                        <i class="fa has-text-info fa-chart-bar"></i>
+                        Thread performance
+                    </p>
+                    <div class="panel-block threads-block">
+                        <div id="stats-per-cpu">
+                            <div class="thread-placeholder">Starting mining threads...</div>
                         </div>
                     </div>
                 </div>
@@ -362,7 +403,7 @@
 
             miningActive = true;
             document.getElementById("minebutton").innerHTML = "<i class='fa fa-stop fa-fw'></i>&nbsp;Stop mining";
-            document.getElementById("minebuttonclass").className = "button is-fullwidth is-danger";
+            document.getElementById("minebuttonclass").className = "button is-danger";
             username = user; rigid = rig; miner_key = key; threads = threadCount;
             document.getElementById("stats-rigid").textContent = rig;
             rememberSettings();
@@ -501,7 +542,7 @@
                 <div class="thread-placeholder">Start mining to see thread hashrates</div>`;
 
             document.getElementById("minebutton").innerHTML = "Start mining";
-            document.getElementById("minebuttonclass").className = "button is-fullwidth is-primary";
+            document.getElementById("minebuttonclass").className = "button is-primary";
             minerlog(`${getTime()} | Mining stopped${reason ? " - " + reason : ""}<br>`);
         }
 
@@ -521,14 +562,6 @@
         /* --- Page Load Initialization & Auto-Start --- */
         $(window).on("load", function() {
             $("#pageloader").fadeOut();
-
-            bodymovin.loadAnimation({
-                wrapper: document.getElementById("svgContainer"),
-                animType: "svg",
-                autoplay: true,
-                loop: false,
-                path: "assets/pick.json"
-            });
 
             // Auto-start mining (screen-awake is the hub's job, not this page's)
 

@@ -23,9 +23,18 @@ for bad in ["Tailscale Edition", "Persistent host", "Auto-Start Enabled",
 check("no tailnet host IP in page", not re.search(r"100\.\d+\.\d+\.\d+", html))
 check("nosleep library removed", not (ROOT / "static/assets/js/nosleep.min.js").exists())
 
-# Centered title with an emoji at either end, centered wallet/elapsed
-check("centered miner title", "miner-title" in html and "text-align: center" in html)
-check("emoji at both title ends", html.count("&#9935;") == 2)
+# Dec 27, 2026 (Aero app-ification): no in-app name header -- the window
+# title carries the name; the card grid fills the full window height and
+# the page itself never scrolls (log/thread list scroll internally).
+check("no in-app name header", 'class="miner-header"' not in html
+      and 'id="svgContainer"' not in html and "miner-title" not in html.split("<body>")[1])
+check("grid fills window height", "100dvh" in html and "stats-grid" in html
+      and "flex: 1; min-height: 0" in html)
+check("no page scrollbar", "body { overflow: hidden; }" in html
+      and "overflow-y: auto" in html)
+check("auto light/dark theme", "prefers-color-scheme: light" in html
+      and "prefers-color-scheme: dark" in html
+      and 'media="(prefers-color-scheme: dark)"' in html)
 check("wallet row centered", "wallet-row" in html and "justify-content: center" in html)
 check("wallet button present", "DUCO Web Wallet" in html)
 check("elapsed chronometer present", "data-chronometer" in html and "elapsed" in html)
@@ -52,7 +61,7 @@ for good in ["miner-form", "minebutton", "startMining", "stopMining",
              "worker-k9p2.js", "hashrate", "minerlog"]:
     check(f"mining intact: {good}", good in html)
 
-check("page version matches VERSION", f"Version {version}" in html)
+check("page version matches VERSION", f"v{version}" in html)
 check("server port 8095", "PORT = 8095" in (ROOT / "server.py").read_text())
 
 sys.exit(1 if failures else 0)

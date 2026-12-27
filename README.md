@@ -26,3 +26,10 @@ The page has no settings fields: username, rig, threads, and key come from saved
 - v1.0.1 (Dec 15, 2026): viewport-fit=cover so the page bleeds under the home indicator (its safe-area padding now actually engages) instead of leaving a white band at the bottom.
 
 - v1.0.2 (Dec 18, 2026): removed the Username, Threads, Device, and Mining key fields; those never-changing defaults now stay hidden in saved/local config, leaving mining control and status.
+
+- v1.0.3 (Dec 27, 2026): Aero app-ification — removed the in-app name
+  header (the window title carries it, version stays as a small chip in
+  the mining bar), and the stats card grid now fills the full window
+  height at any size instead of ending partway down a maximized window.
+  The page itself never scrolls; only the miner log and thread list
+  scroll inside their cards. Light/dark still follows the system.
